@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz - MathQuiz Pro</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/quiz.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- MathJax for mathematical notation -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+</head>
+<body class="quiz-page">
+    <!-- Quiz Header -->
+    <header class="quiz-header">
+        <div class="container">
+            <div class="quiz-header-content">
+                <div class="quiz-info">
+                    <a href="dashboard.html" class="back-link">
+                        <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                        </svg>
+                        Back to Dashboard
+                    </a>
+                    <div class="quiz-meta">
+                        <span class="quiz-topic" id="quiz-topic">Loading...</span>
+                        <span class="quiz-difficulty" id="quiz-difficulty"></span>
+                    </div>
+                </div>
+                <div class="quiz-timer" id="quiz-timer">
+                    <svg class="timer-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span class="timer-text" id="timer-text">--:--</span>
+                </div>
+            </div>
+            
+            <!-- Progress Bar -->
+            <div class="quiz-progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="progress-text">
+                    <span>Question <span id="current-question">1</span> of <span id="total-questions">10</span></span>
+                    <span>Score: <span id="current-score">0</span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Quiz Content -->
+    <main class="quiz-main">
+        <div class="container">
+            <!-- Loading State -->
+            <div id="loading-state" class="loading-container">
+                <div class="loading-spinner">
+                    <svg class="spinner" viewBox="0 0 24 24">
+                        <circle class="spinner-circle" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"></circle>
+                    </svg>
+                    <p>Loading quiz...</p>
+                </div>
+            </div>
+
+            <!-- Quiz Container -->
+            <div id="quiz-container" class="quiz-container" style="display: none;">
+                <!-- Question Card -->
+                <div class="question-card">
+                    <div class="question-header">
+                        <span class="question-number">Question <span id="question-num">1</span></span>
+                        <span class="question-points" id="question-points">10 points</span>
+                    </div>
+                    
+                    <div class="question-content">
+                        <h2 class="question-text" id="question-text">Loading question...</h2>
+                    </div>
+
+                    <!-- Answer Options -->
+                    <div class="answer-options" id="answer-options">
+                        <!-- Options will be dynamically inserted -->
+                    </div>
+
+                    <!-- Feedback Section -->
+                    <div class="answer-feedback" id="answer-feedback" style="display: none;">
+                        <div class="feedback-content">
+                            <div class="feedback-icon" id="feedback-icon"></div>
+                            <div class="feedback-text">
+                                <div class="feedback-title" id="feedback-title"></div>
+                                <div class="feedback-message" id="feedback-message"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div class="question-actions">
+                        <button id="submit-answer-btn" class="btn btn-primary btn-large" disabled>
+                            Submit Answer
+                        </button>
+                        <button id="next-question-btn" class="btn btn-primary btn-large" style="display: none;">
+                            Next Question
+                            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                            </svg>
+                        </button>
+                        <button id="finish-quiz-btn" class="btn btn-success btn-large" style="display: none;">
+                            Finish Quiz
+                            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Question Navigator -->
+                <div class="question-navigator">
+                    <h3 class="navigator-title">Question Navigator</h3>
+                    <div class="navigator-grid" id="question-navigator">
+                        <!-- Question buttons will be dynamically inserted -->
+                    </div>
+                    <div class="navigator-legend">
+                        <div class="legend-item">
+                            <span class="legend-dot answered"></span>
+                            <span>Answered</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-dot current"></span>
+                            <span>Current</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-dot unanswered"></span>
+                            <span>Unanswered</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error State -->
+            <div id="error-state" class="error-container" style="display: none;">
+                <div class="error-icon">⚠️</div>
+                <h2 class="error-title">Oops! Something went wrong</h2>
+                <p class="error-message" id="error-message">Unable to load quiz. Please try again.</p>
+                <a href="dashboard.html" class="btn btn-primary">Back to Dashboard</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Quit Confirmation Modal -->
+    <div class="modal" id="quit-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Quit Quiz?</h3>
+                <button class="modal-close" id="close-quit-modal">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to quit? Your progress will be lost.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancel-quit">Continue Quiz</button>
+                <button class="btn btn-danger" id="confirm-quit">Quit Quiz</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Time's Up Modal -->
+    <div class="modal" id="timeout-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Time's Up! ⏰</h3>
+            </div>
+            <div class="modal-body">
+                <p>Your time has expired. The quiz will now be submitted automatically.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="submit-timeout">View Results</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/quiz.js"></script>
+    <script>
+        // Check authentication
+        if (!isAuthenticated()) {
+            window.location.href = 'login.html';
+        }
+
+        // Handle back button with confirmation
+        document.querySelector('.back-link').addEventListener('click', function(e) {
+            e.preventDefault();
+            if (confirm('Are you sure you want to leave? Your progress will be lost.')) {
+                window.location.href = 'dashboard.html';
+            }
+        });
+
+        // Prevent accidental page refresh
+        window.addEventListener('beforeunload', function(e) {
+            if (window.quizInProgress) {
+                e.preventDefault();
+                e.returnValue = '';
+                return '';
+            }
+        });
+    </script>
+</body>
+</html>

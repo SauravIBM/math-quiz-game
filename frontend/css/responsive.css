@@ -1,0 +1,878 @@
+/* ===================================
+   MathQuiz Pro - Responsive Styles
+   Mobile-responsive breakpoints
+   =================================== */
+
+/* Tablet and below (max-width: 1024px) */
+@media (max-width: 1024px) {
+    .hero .container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .hero-image {
+        height: 300px;
+    }
+
+    .quiz-container {
+        grid-template-columns: 1fr;
+    }
+
+    .question-navigator {
+        position: static;
+        order: -1;
+    }
+
+    .auth-container {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-side-panel {
+        display: none;
+    }
+}
+
+/* Tablet (max-width: 768px) */
+@media (max-width: 768px) {
+    /* Typography */
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.75rem; }
+    h3 { font-size: 1.5rem; }
+    h4 { font-size: 1.25rem; }
+
+    /* Container */
+    .container {
+        padding: 0 1rem;
+    }
+
+    /* Navigation */
+    .nav-links {
+        position: fixed;
+        top: 65px;
+        left: 0;
+        right: 0;
+        background: white;
+        flex-direction: column;
+        padding: 1rem;
+        box-shadow: var(--shadow-lg);
+        transform: translateY(-100%);
+        opacity: 0;
+        visibility: hidden;
+        transition: all var(--transition-base);
+        z-index: var(--z-dropdown);
+    }
+
+    .nav-links.active {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .mobile-menu-toggle {
+        display: flex;
+    }
+
+    /* Hero Section */
+    .hero {
+        padding: 3rem 0;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+
+    .hero-cta {
+        flex-direction: column;
+    }
+
+    .hero-stats {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .hero-image {
+        height: 250px;
+    }
+
+    .floating-card {
+        padding: 0.75rem 1rem;
+    }
+
+    .card-icon {
+        font-size: 1.5rem;
+    }
+
+    .card-text {
+        font-size: 0.875rem;
+    }
+
+    /* Sections */
+    section {
+        padding: 3rem 0;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .section-subtitle {
+        font-size: 1rem;
+    }
+
+    /* Features */
+    .features-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .feature-card {
+        padding: 1.5rem;
+    }
+
+    /* Topics */
+    .topics-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1rem;
+    }
+
+    /* CTA Section */
+    .cta-section {
+        padding: 3rem 0;
+    }
+
+    .cta-title {
+        font-size: 2rem;
+    }
+
+    .cta-subtitle {
+        font-size: 1rem;
+    }
+
+    .cta-buttons {
+        flex-direction: column;
+    }
+
+    /* Footer */
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    /* Auth Pages */
+    .auth-card {
+        padding: 2rem;
+    }
+
+    .auth-title {
+        font-size: 1.75rem;
+    }
+
+    /* Dashboard */
+    .welcome-title {
+        font-size: 1.5rem;
+    }
+
+    .welcome-subtitle {
+        font-size: 1rem;
+    }
+
+    .quick-stats {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .quiz-setup-card {
+        padding: 1.5rem;
+    }
+
+    .topics-grid {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    }
+
+    .difficulty-options {
+        grid-template-columns: 1fr;
+    }
+
+    .quiz-settings {
+        grid-template-columns: 1fr;
+    }
+
+    /* Quiz Page */
+    .quiz-header-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .quiz-timer {
+        align-self: flex-end;
+    }
+
+    .question-card {
+        padding: 1.5rem;
+    }
+
+    .question-text {
+        font-size: 1.25rem;
+    }
+
+    .answer-option {
+        padding: 1rem;
+    }
+
+    .answer-option-text {
+        font-size: 0.875rem;
+    }
+
+    .question-actions {
+        flex-direction: column;
+    }
+
+    .navigator-grid {
+        grid-template-columns: repeat(5, 1fr);
+    }
+
+    /* Results Page */
+    .results-title {
+        font-size: 2rem;
+    }
+
+    .score-card {
+        flex-direction: column;
+        padding: 2rem;
+        gap: 2rem;
+    }
+
+    .score-circle {
+        width: 180px;
+        height: 180px;
+    }
+
+    .score-percentage {
+        font-size: 2.5rem;
+    }
+
+    .score-details {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .insights-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .review-section {
+        padding: 1.5rem;
+    }
+
+    .results-actions {
+        flex-direction: column;
+    }
+
+    .share-buttons {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Mobile (max-width: 480px) */
+@media (max-width: 480px) {
+    /* Typography */
+    h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.5rem; }
+    h3 { font-size: 1.25rem; }
+
+    /* Container */
+    .container {
+        padding: 0 0.75rem;
+    }
+
+    /* Buttons */
+    .btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+    }
+
+    .btn-large {
+        padding: 0.75rem 1.5rem;
+        font-size: 0.875rem;
+    }
+
+    /* Hero Section */
+    .hero {
+        padding: 2rem 0;
+    }
+
+    .hero-title {
+        font-size: 1.75rem;
+    }
+
+    .hero-subtitle {
+        font-size: 0.875rem;
+    }
+
+    .stat-number {
+        font-size: 1.5rem;
+    }
+
+    .stat-label {
+        font-size: 0.75rem;
+    }
+
+    .hero-image {
+        height: 200px;
+    }
+
+    .floating-card {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.75rem;
+    }
+
+    .card-icon {
+        font-size: 1.25rem;
+    }
+
+    /* Sections */
+    section {
+        padding: 2rem 0;
+    }
+
+    .section-title {
+        font-size: 1.75rem;
+    }
+
+    .section-subtitle {
+        font-size: 0.875rem;
+    }
+
+    /* Features */
+    .feature-card {
+        padding: 1.25rem;
+    }
+
+    .feature-icon {
+        font-size: 2.5rem;
+    }
+
+    .feature-title {
+        font-size: 1.125rem;
+    }
+
+    .feature-description {
+        font-size: 0.875rem;
+    }
+
+    /* Topics */
+    .topics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topic-card {
+        padding: 1.5rem;
+    }
+
+    .topic-icon {
+        font-size: 2.5rem;
+    }
+
+    /* CTA Section */
+    .cta-section {
+        padding: 2.5rem 0;
+    }
+
+    .cta-title {
+        font-size: 1.75rem;
+    }
+
+    .cta-subtitle {
+        font-size: 0.875rem;
+    }
+
+    /* Footer */
+    .footer {
+        padding: 2rem 0 1rem;
+    }
+
+    .footer-content {
+        gap: 1.5rem;
+    }
+
+    /* Auth Pages */
+    .auth-section {
+        padding: 1rem 0;
+    }
+
+    .auth-card {
+        padding: 1.5rem;
+    }
+
+    .auth-title {
+        font-size: 1.5rem;
+    }
+
+    .auth-subtitle {
+        font-size: 0.875rem;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+        padding: 0.625rem 0.875rem;
+        font-size: 0.875rem;
+    }
+
+    /* Dashboard */
+    .dashboard-main {
+        padding: 1rem 0;
+    }
+
+    .welcome-section {
+        padding: 1.5rem;
+    }
+
+    .welcome-title {
+        font-size: 1.25rem;
+    }
+
+    .welcome-subtitle {
+        font-size: 0.875rem;
+    }
+
+    .stat-card {
+        padding: 1rem;
+    }
+
+    .stat-icon {
+        font-size: 2rem;
+    }
+
+    .stat-value {
+        font-size: 1.5rem;
+    }
+
+    .stat-label {
+        font-size: 0.75rem;
+    }
+
+    .quiz-setup-card {
+        padding: 1.25rem;
+    }
+
+    .step-title {
+        font-size: 1.125rem;
+    }
+
+    .step-number {
+        width: 1.75rem;
+        height: 1.75rem;
+        font-size: 0.875rem;
+    }
+
+    .topics-grid {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        gap: 0.75rem;
+    }
+
+    .topic-card {
+        padding: 1rem;
+    }
+
+    .topic-icon {
+        font-size: 2rem;
+    }
+
+    .topic-title {
+        font-size: 1rem;
+    }
+
+    .topic-description {
+        font-size: 0.75rem;
+    }
+
+    .difficulty-content {
+        padding: 1.25rem;
+    }
+
+    .difficulty-icon {
+        font-size: 1.75rem;
+    }
+
+    .difficulty-name {
+        font-size: 1rem;
+    }
+
+    .difficulty-description {
+        font-size: 0.75rem;
+    }
+
+    .recent-activity-section {
+        padding: 1.5rem;
+    }
+
+    .activity-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    .activity-score {
+        font-size: 1.25rem;
+    }
+
+    /* Quiz Page */
+    .quiz-main {
+        padding: 1rem 0;
+    }
+
+    .quiz-header {
+        padding: 0.75rem 0;
+    }
+
+    .quiz-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    .quiz-topic {
+        font-size: 1.125rem;
+    }
+
+    .quiz-timer {
+        padding: 0.5rem 1rem;
+    }
+
+    .timer-text {
+        font-size: 1rem;
+    }
+
+    .progress-text {
+        font-size: 0.75rem;
+    }
+
+    .question-card {
+        padding: 1.25rem;
+    }
+
+    .question-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    .question-text {
+        font-size: 1.125rem;
+    }
+
+    .answer-option {
+        padding: 0.875rem;
+    }
+
+    .answer-option-indicator {
+        width: 1.25rem;
+        height: 1.25rem;
+    }
+
+    .answer-option-text {
+        font-size: 0.875rem;
+    }
+
+    .answer-feedback {
+        padding: 1rem;
+    }
+
+    .feedback-icon {
+        font-size: 1.5rem;
+    }
+
+    .feedback-title {
+        font-size: 1rem;
+    }
+
+    .feedback-message {
+        font-size: 0.75rem;
+    }
+
+    .question-navigator {
+        padding: 1rem;
+    }
+
+    .navigator-grid {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 0.375rem;
+    }
+
+    .navigator-btn {
+        font-size: 0.75rem;
+    }
+
+    /* Results Page */
+    .results-main {
+        padding: 1rem 0;
+    }
+
+    .results-icon {
+        font-size: 4rem;
+    }
+
+    .results-title {
+        font-size: 1.75rem;
+    }
+
+    .results-subtitle {
+        font-size: 1rem;
+    }
+
+    .score-card {
+        padding: 1.5rem;
+    }
+
+    .score-circle {
+        width: 150px;
+        height: 150px;
+    }
+
+    .score-percentage {
+        font-size: 2rem;
+    }
+
+    .score-label {
+        font-size: 0.75rem;
+    }
+
+    .score-stat .stat-icon {
+        width: 2.5rem;
+        height: 2.5rem;
+        font-size: 1.25rem;
+    }
+
+    .score-stat .stat-value {
+        font-size: 1.25rem;
+    }
+
+    .score-stat .stat-label {
+        font-size: 0.75rem;
+    }
+
+    .insight-card {
+        padding: 1rem;
+    }
+
+    .insight-icon {
+        font-size: 1.75rem;
+    }
+
+    .insight-value {
+        font-size: 1.25rem;
+    }
+
+    .review-section {
+        padding: 1.25rem;
+    }
+
+    .review-filters {
+        flex-wrap: wrap;
+    }
+
+    .filter-btn {
+        padding: 0.375rem 0.75rem;
+        font-size: 0.75rem;
+    }
+
+    .review-question {
+        padding: 1rem;
+    }
+
+    .review-question-text {
+        font-size: 1rem;
+    }
+
+    .review-answer {
+        padding: 0.625rem 0.875rem;
+        font-size: 0.75rem;
+    }
+
+    /* Modal */
+    .modal-content {
+        max-width: 100%;
+        margin: 0.5rem;
+    }
+
+    .modal-header,
+    .modal-body,
+    .modal-footer {
+        padding: 1rem;
+    }
+
+    .modal-title {
+        font-size: 1.125rem;
+    }
+
+    /* User Menu */
+    .user-menu-toggle {
+        padding: 0.375rem 0.5rem;
+    }
+
+    .user-avatar {
+        width: 1.75rem;
+        height: 1.75rem;
+        font-size: 0.75rem;
+    }
+
+    .user-name {
+        display: none;
+    }
+
+    .user-dropdown {
+        right: -1rem;
+    }
+}
+
+/* Extra Small Mobile (max-width: 360px) */
+@media (max-width: 360px) {
+    .hero-title {
+        font-size: 1.5rem;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+    }
+
+    .topics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .navigator-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .score-circle {
+        width: 130px;
+        height: 130px;
+    }
+
+    .score-percentage {
+        font-size: 1.75rem;
+    }
+}
+
+/* Landscape Mobile */
+@media (max-height: 600px) and (orientation: landscape) {
+    .hero {
+        padding: 2rem 0;
+    }
+
+    .auth-section {
+        padding: 1rem 0;
+    }
+
+    .modal-content {
+        max-height: 80vh;
+    }
+
+    .question-card {
+        padding: 1rem;
+    }
+
+    .question-navigator {
+        display: none;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .navbar,
+    .footer,
+    .quiz-timer,
+    .question-navigator,
+    .question-actions,
+    .results-actions,
+    .mobile-menu-toggle {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+    }
+
+    .question-card,
+    .score-card,
+    .review-section {
+        box-shadow: none;
+        border: 1px solid var(--border-color);
+    }
+
+    .confetti-canvas {
+        display: none;
+    }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+    :root {
+        --border-color: #000000;
+        --text-secondary: #000000;
+    }
+
+    .btn-outline {
+        border-width: 2px;
+    }
+
+    .answer-option {
+        border-width: 2px;
+    }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .floating-card {
+        animation: none;
+    }
+
+    .spinner {
+        animation: none;
+    }
+}
+
+/* Dark Mode Support (Optional) */
+@media (prefers-color-scheme: dark) {
+    /* Uncomment to enable dark mode
+    :root {
+        --bg-primary: #1F2937;
+        --bg-secondary: #111827;
+        --bg-tertiary: #374151;
+        --text-primary: #F9FAFB;
+        --text-secondary: #D1D5DB;
+        --text-tertiary: #9CA3AF;
+        --border-color: #374151;
+    }
+
+    .navbar,
+    .auth-card,
+    .question-card,
+    .score-card,
+    .review-section {
+        background-color: var(--bg-secondary);
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+        background-color: var(--bg-tertiary);
+        color: var(--text-primary);
+    }
+    */
+}
+
+/* Made with Bob */

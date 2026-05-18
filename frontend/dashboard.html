@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - MathQuiz Pro</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="dashboard-page">
+    <!-- Navigation -->
+    <nav class="navbar navbar-dashboard">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="dashboard.html">
+                    <span class="logo">📐</span>
+                    <span class="brand-name">MathQuiz Pro</span>
+                </a>
+            </div>
+            <div class="nav-links">
+                <a href="dashboard.html" class="nav-link active">Dashboard</a>
+                <a href="#" class="nav-link" id="history-link">History</a>
+                <div class="user-menu">
+                    <button class="user-menu-toggle" id="user-menu-toggle">
+                        <div class="user-avatar">
+                            <span id="user-initial">U</span>
+                        </div>
+                        <span class="user-name" id="user-name">User</span>
+                        <svg class="chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div class="user-dropdown" id="user-dropdown">
+                        <a href="#" class="dropdown-item">
+                            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                            </svg>
+                            Profile
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                            Settings
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-item" id="logout-btn">
+                            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                            </svg>
+                            Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <div class="container">
+            <!-- Welcome Section -->
+            <section class="welcome-section">
+                <div class="welcome-content">
+                    <h1 class="welcome-title">Welcome back, <span id="welcome-username">User</span>! 👋</h1>
+                    <p class="welcome-subtitle">Ready to challenge yourself with some mathematics?</p>
+                </div>
+                <div class="quick-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">🎯</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="total-quizzes">0</div>
+                            <div class="stat-label">Quizzes Taken</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="avg-score">0%</div>
+                            <div class="stat-label">Average Score</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🔥</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="streak">0</div>
+                            <div class="stat-label">Day Streak</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quiz Setup Section -->
+            <section class="quiz-setup-section">
+                <h2 class="section-title">Start a New Quiz</h2>
+                
+                <div class="quiz-setup-card">
+                    <!-- Topic Selection -->
+                    <div class="setup-step">
+                        <h3 class="step-title">
+                            <span class="step-number">1</span>
+                            Choose Your Topic
+                        </h3>
+                        <div id="topics-container" class="topics-grid">
+                            <div class="loading-spinner">
+                                <svg class="spinner" viewBox="0 0 24 24">
+                                    <circle class="spinner-circle" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"></circle>
+                                </svg>
+                                <p>Loading topics...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Difficulty Selection -->
+                    <div class="setup-step">
+                        <h3 class="step-title">
+                            <span class="step-number">2</span>
+                            Select Difficulty Level
+                        </h3>
+                        <div class="difficulty-options">
+                            <label class="difficulty-card">
+                                <input type="radio" name="difficulty" value="easy" checked>
+                                <div class="difficulty-content">
+                                    <div class="difficulty-icon">🟢</div>
+                                    <div class="difficulty-name">Easy</div>
+                                    <div class="difficulty-description">Perfect for beginners</div>
+                                </div>
+                            </label>
+                            <label class="difficulty-card">
+                                <input type="radio" name="difficulty" value="medium">
+                                <div class="difficulty-content">
+                                    <div class="difficulty-icon">🟡</div>
+                                    <div class="difficulty-name">Medium</div>
+                                    <div class="difficulty-description">Intermediate challenge</div>
+                                </div>
+                            </label>
+                            <label class="difficulty-card">
+                                <input type="radio" name="difficulty" value="hard">
+                                <div class="difficulty-content">
+                                    <div class="difficulty-icon">🔴</div>
+                                    <div class="difficulty-name">Hard</div>
+                                    <div class="difficulty-description">Expert level</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Settings -->
+                    <div class="setup-step">
+                        <h3 class="step-title">
+                            <span class="step-number">3</span>
+                            Quiz Settings
+                        </h3>
+                        <div class="quiz-settings">
+                            <div class="setting-group">
+                                <label for="question-count" class="setting-label">Number of Questions</label>
+                                <select id="question-count" class="form-select">
+                                    <option value="5">5 Questions</option>
+                                    <option value="10" selected>10 Questions</option>
+                                    <option value="15">15 Questions</option>
+                                    <option value="20">20 Questions</option>
+                                </select>
+                            </div>
+                            <div class="setting-group">
+                                <label for="time-limit" class="setting-label">Time Limit (minutes)</label>
+                                <select id="time-limit" class="form-select">
+                                    <option value="5">5 Minutes</option>
+                                    <option value="10" selected>10 Minutes</option>
+                                    <option value="15">15 Minutes</option>
+                                    <option value="20">20 Minutes</option>
+                                    <option value="0">No Limit</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Start Button -->
+                    <div class="setup-actions">
+                        <button id="start-quiz-btn" class="btn btn-primary btn-large" disabled>
+                            <span class="btn-text">Start Quiz</span>
+                            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recent Activity -->
+            <section class="recent-activity-section">
+                <div class="section-header">
+                    <h2 class="section-title">Recent Activity</h2>
+                    <a href="#" class="view-all-link" id="view-all-history">View All</a>
+                </div>
+                <div id="recent-activity-container" class="activity-list">
+                    <div class="empty-state">
+                        <div class="empty-icon">📊</div>
+                        <p class="empty-text">No quiz history yet. Start your first quiz!</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script>
+        // Check authentication
+        if (!isAuthenticated()) {
+            window.location.href = 'login.html';
+        }
+
+        // User menu toggle
+        document.getElementById('user-menu-toggle').addEventListener('click', function(e) {
+            e.stopPropagation();
+            document.getElementById('user-dropdown').classList.toggle('active');
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function() {
+            document.getElementById('user-dropdown').classList.remove('active');
+        });
+
+        // Logout
+        document.getElementById('logout-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            logout();
+        });
+    </script>
+</body>
+</html>

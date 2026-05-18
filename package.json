@@ -1,0 +1,125 @@
+{
+  "name": "mathematics-quiz-game",
+  "version": "1.0.0",
+  "description": "Interactive mathematics quiz game with adaptive difficulty, progress tracking, and leaderboards across 10 mathematical topics",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node --watch backend/server.js",
+    "dev:backend": "node --watch backend/server.js",
+    "dev:frontend": "node -e \"const http = require('http'); const fs = require('fs'); const path = require('path'); const server = http.createServer((req, res) => { let filePath = './frontend' + (req.url === '/' ? '/index.html' : req.url); const extname = path.extname(filePath); const contentType = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpg', '.gif': 'image/gif', '.svg': 'image/svg+xml' }[extname] || 'application/octet-stream'; fs.readFile(filePath, (error, content) => { if (error) { if (error.code === 'ENOENT') { res.writeHead(404); res.end('File not found'); } else { res.writeHead(500); res.end('Server error'); } } else { res.writeHead(200, { 'Content-Type': contentType }); res.end(content, 'utf-8'); } }); }); server.listen(8080, () => console.log('Frontend server running at http://localhost:8080'));\"",
+    "init-db": "node backend/database/init.js",
+    "seed": "node backend/database/seeds/generateQuestions.js",
+    "test": "node tests/test-api.js",
+    "test:manual": "echo 'See tests/TESTING_CHECKLIST.md for manual testing guide'",
+    "lint": "echo 'Linting not configured. Install ESLint: npm install --save-dev eslint'",
+    "format": "echo 'Formatting not configured. Install Prettier: npm install --save-dev prettier'",
+    "docs": "echo 'Documentation available in docs/ folder'",
+    "deploy:heroku": "git push heroku main",
+    "logs": "echo 'Check logs in logs/ folder or use: heroku logs --tail'",
+    "backup": "node -e \"require('fs').copyFileSync('backend/database/quiz.db', 'backend/database/quiz.db.backup')\" && echo 'Database backed up to quiz.db.backup'",
+    "clean": "node -e \"require('fs').rmSync('node_modules', {recursive: true, force: true})\" && echo 'node_modules removed. Run npm install to reinstall.'",
+    "reset-db": "node -e \"require('fs').rmSync('backend/database/quiz.db', {force: true})\" && npm run init-db && echo 'Database reset complete'",
+    "info": "node -e \"console.log('Node:', process.version, '\\nPlatform:', process.platform, '\\nArch:', process.arch)\""
+  },
+  "keywords": [
+    "mathematics",
+    "quiz",
+    "education",
+    "game",
+    "learning",
+    "math",
+    "algebra",
+    "calculus",
+    "geometry",
+    "trigonometry",
+    "statistics",
+    "probability",
+    "interactive",
+    "educational",
+    "practice",
+    "test",
+    "exam",
+    "study",
+    "nodejs",
+    "express",
+    "sqlite",
+    "fullstack",
+    "web-app",
+    "rest-api",
+    "jwt",
+    "authentication",
+    "leaderboard",
+    "progress-tracking",
+    "responsive-design"
+  ],
+  "author": {
+    "name": "Mathematics Quiz Game Team",
+    "email": "contact@example.com",
+    "url": "https://github.com/yourusername/math-quiz-game"
+  },
+  "contributors": [
+    {
+      "name": "Project Lead",
+      "email": "lead@example.com"
+    }
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/math-quiz-game.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/math-quiz-game/issues",
+    "email": "bugs@example.com"
+  },
+  "homepage": "https://github.com/yourusername/math-quiz-game#readme",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-session": "^1.17.3",
+    "sql.js": "^1.14.1"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "os": [
+    "darwin",
+    "linux",
+    "win32"
+  ],
+  "cpu": [
+    "x64",
+    "arm64"
+  ],
+  "private": false,
+  "preferGlobal": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "config": {
+    "port": "3000",
+    "db_path": "./backend/database/quiz.db"
+  },
+  "funding": {
+    "type": "individual",
+    "url": "https://github.com/sponsors/yourusername"
+  },
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "files": [
+    "backend/",
+    "frontend/",
+    "docs/",
+    "tests/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    ".env.example"
+  ]
+}
